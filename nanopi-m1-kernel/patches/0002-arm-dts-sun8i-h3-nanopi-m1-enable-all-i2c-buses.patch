@@ -1,0 +1,21 @@
+--- a/arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-m1.dts
++++ b/arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-m1.dts
+@@ -115,3 +115,18 @@
+ 		"Mic",  "MBIAS";
+ 	status = "okay";
+ };
++
++/* NanoPi M1: expose all three I2C buses (I2C0/I2C1/I2C2) for user devices:
++ * RTC (DS1307/DS3231), AHT20, BMP280 and I2C OLEDs.
++ */
++&i2c0 {
++	status = "okay";
++};
++
++&i2c1 {
++	status = "okay";
++};
++
++&i2c2 {
++	status = "okay";
++};

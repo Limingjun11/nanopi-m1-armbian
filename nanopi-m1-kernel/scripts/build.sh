@@ -51,7 +51,7 @@ if [ -d "$PATCHES" ]; then
 		if patch -d "$SRC" -p1 -N -s --dry-run <"$p" >/dev/null 2>&1; then
 			log "applying $(basename "$p")"
 			patch -d "$SRC" -p1 -N -s <"$p"
-		elif grep -q 'allwinner,audio-routing' "$DTS" 2>/dev/null; then
+		elif patch -d "$SRC" -p1 -N -s -R --dry-run <"$p" >/dev/null 2>&1; then
 			log "patch already applied: $(basename "$p")"
 		else
 			die "补丁无法应用: $p"
