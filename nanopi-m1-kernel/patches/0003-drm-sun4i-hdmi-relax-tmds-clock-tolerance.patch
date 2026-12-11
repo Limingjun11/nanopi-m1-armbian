@@ -1,0 +1,17 @@
+--- a/drivers/gpu/drm/sun4i/sun4i_hdmi_enc.c
++++ b/drivers/gpu/drm/sun4i/sun4i_hdmi_enc.c
+@@ -168,7 +168,13 @@
+ 				 unsigned long long clock)
+ {
+ 	const struct sun4i_hdmi *hdmi = drm_connector_to_sun4i_hdmi(connector);
+-	unsigned long diff = div_u64(clock, 200); /* +-0.5% allowed by HDMI spec */
++	/*
++	 * The HDMI spec allows +-0.5%, but the TMDS clock can only be derived
++	 * from a few PLL rates. Panels such as 1024x600@60 need 50.25 MHz while
++	 * PLL3 can only give 49.5 MHz (~1.5% off), so accept up to +-2% to make
++	 * those modes usable.
++	 */
++	unsigned long diff = div_u64(clock, 50);
+ 	long rounded_rate;
+ 
+ 	if (mode->flags & DRM_MODE_FLAG_DBLCLK)
